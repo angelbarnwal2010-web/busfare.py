@@ -1,0 +1,20 @@
+## Parent class
+class Vehicle:
+    def __init__(self, capacity):
+        self.capacity = capacity
+
+    def fare(self):
+        return self.capacity * 100   # 100 is fare per passenger
+
+
+# Child class
+class Bus(Vehicle):
+    def fare(self):
+        total_fare = super().fare()
+        total_fare += total_fare * 0.10   # 10% extra maintenance charge
+        return total_fare
+
+
+# Create object
+bus = Bus(50)   # Bus with 50 passengers capacity
+print("Total Bus Fare:", bus.fare())
